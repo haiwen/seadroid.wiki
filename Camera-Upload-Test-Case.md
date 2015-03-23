@@ -18,7 +18,9 @@ Advanced Feature
 * only upload photos, otherwise
 
 ##### Custom Upload Directories
-* When turn on `Custom Upload Directories`, it unfold the submenus
+* When turn on `Custom Upload Directories`, it should unfold the submenus
 * hide submenus, otherwise
 * The submenu shows `Auto scan photos by default`
-* otherwise, show the picked paths if user has selected some upload directories
+* show picked paths if user has selected some upload directories, otherwise
+* If user didn\`t custom path even turn on (check the Custom Upload Directories settings), still upload auto scanned photos, and summary text should be correct
+* Turn on CUD and then turn off, see if upload auto scanned photos only
