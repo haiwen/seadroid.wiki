@@ -1,26 +1,31 @@
 Turn on Camera Upload
 ---
-* When first run the app, turn on the service, it should unfold the submenus
-* hide submenus, otherwise
-* It should upload all auto scanned photos by default  
+* When turn on the service, unfold the submenus
+* hide them, otherwise
+* When the service is on, upload photos from custom directories automatically
 
 ##### Change Upload Library
-* Click `Change Upload Library`, popup a window to choose a library and start to upload photos
+_it should behaves as described below_
+* Click `Change Upload Library`, popup a window to let user choose a library
+* If there are more than one accounts, choose account first
+* then choose library under the account
+* restart to upload photos to the selected library after click the OK button
 
 Advanced Feature
 ---
 ##### Allow 2G/3G/4G Connections
-* When turn on `Allow 2G/3G/4G Connections` settings, it should upload both under data plan and wifi
-* only upload under wifi, otherwise
-
+* if `Allow 2G/3G/4G Connections` settings on, upload via data plan and wifi
+* upload under wifi only if off
+* auto update behaviors when configuration changed at runtime
 ##### Allow Videos Upload
-* When turn on `Videos included` settings, it should upload videos as well
-* only upload photos, otherwise
+* if `Allow Videos Upload` settings on, upload both photos and videos
+* upload photos only if off
+* auto update behaviors when configuration changed at runtime
 
 ##### Custom Upload Directories
-* When turn on `Custom Upload Directories`, it should unfold the submenus
+* if `Custom Upload Directories` on, unfold the submenus
 * hide submenus, otherwise
-* The submenu shows `Auto scan photos by default`
-* show picked paths if user has selected some upload directories, otherwise
+* show picked paths if user has selected some upload directories
+* show `Auto scan photos by default` otherwise
 * If user didn\`t custom path even turn on (check the Custom Upload Directories settings), still upload auto scanned photos, and summary text should be correct
 * Turn on CUD and then turn off, see if upload auto scanned photos only
