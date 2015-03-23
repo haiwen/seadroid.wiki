@@ -21,4 +21,4 @@ Advanced Feature
 * When turn on `Custom Upload Directories`, it unfold the submenus
 * hide submenus, otherwise
 * The submenu shows `Auto scan photos by default`
-* otherwise, show the picked paths if user have selected some upload directories
+* otherwise, show the picked paths if user has selected some upload directories
