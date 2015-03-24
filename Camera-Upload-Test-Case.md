@@ -3,6 +3,7 @@ Turn on Camera Upload
 * When turn on the service, unfold the submenus
 * hide them, otherwise
 * When the service is on, upload photos from custom directories automatically
+* Auto upload new photos or videos
 
 ##### Change Upload Library
 _it should behaves as described below_
