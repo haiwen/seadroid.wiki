@@ -1,7 +1,8 @@
 having a persistent, writeable relationship between an app and a
 remote file. This is, what the PR #287 tries to do. 
 
-Use cases are:
+Use cases are:  
+
 1. Download a file via SAF
 
 There are many ways to test that. One example:
