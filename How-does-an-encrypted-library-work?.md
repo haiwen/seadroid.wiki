@@ -29,12 +29,15 @@
 
 ## Data encryption
 *Client side decryption simply reverses the encryption procedure on server side*
+
 1. Get the encKey and encIv from the hashmap for current repo
 2. file data is encrypted/decrypted by the encKey with AES 256/CBC, with PKCS7Padding
 3.  decryption works the same with encryption
 
 # File upload
-Firstly, chunk file into 2M blocks. Blockid is sha1 of the block content. Then get file server link from seahub
+Firstly, chunk file into 2M blocks. Blockid is sha1 of the block content. 
+
+Then get file server link from seahub
 
 Seahub server URL: `/api2/repos/<repo_id>/upload-blks-link/`
 
@@ -49,7 +52,8 @@ Parameters to upload blocks:
 - file_size: file size in bytes
 - replace: whether overwrite file with the same name
 
-The client sends the blocks with a POST request to the file server. The content of the request is in multipart form-data format.
+The client sends the blocks with a POST request to the file server. 
+The content of the request is in multipart form-data format.
 ### multi-part form example
 ```
  ------SeafileAndroidBound$_$
@@ -75,7 +79,9 @@ response: {
 # File download
 Getting block list of a file from Seahub:
 url: `/api2/repos/<repo_id>/file/?p=<filepath>&op=downloadblks`
-The response contains the file_id, block id list. Then the client downloads each block separately from file server.
+
+The response contains the file_id, block id list. 
+Then the client downloads each block separately from file server.
 
 ## Dowbload a block
 First get file server link for downloading a block:
@@ -84,9 +90,10 @@ url: `/api2/repos/<repo_id>/files/<file_id>/blks/<blk_id>/download-link/`
 
 Then download the block from file server
 Parameters to generate token:
-	* op: 'downloadblks'
-	* obj_id: SHA1 id of the file object
-	* use_onetime: True
+* op: 'downloadblks'
+* obj_id: SHA1 id of the file object
+* use_onetime: True
+
 File server URL: `http://server-address:8082/blks/<token>/<block_id>`
 
 Then assemble all ordered blocks into the file.
