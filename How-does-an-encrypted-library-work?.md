@@ -1,7 +1,9 @@
 # How does an encrypted library work?
 1. When you create an encrypted library, you'll provide a password for it. All the data in that library will be encrypted with the password before uploading to the server. 
 2. The file encryption/decryption is performed in the client-side.
-3. Take very much attention to key encrypt algorithm and data encrypt algorithm, because they were discussed together in the spec but a lot different. 
+3. Pay very much attention to key encryption algorithm and data encryption algorithm, they are a lot different though they were discussed together. Key derivation algorithm is `PBKDF2` and data encryption algorithm is `AES`.
+4. Unfortunately, Android SDK supports neither PBKDF2WithHmacSHA256 nor AES 256/CBC. So we use a third party library [Bouncy Castle](http://www.bouncycastle.org/java.html). Bouncy Castle doesn't support PBKDF2WithHmacSHA256 by default, so use PKCS5S2ParametersGenerator with SHA256Digest instead.
+That depends on Bouncy Castle jars, which could be downloaded [here](http://rtyley.github.io/spongycastle/#downloads). If you use version 1.47 or higher of SpongyCastle, you can invoke PBKDF2WithHmacSHA256 directly. In versions of BC < 1.47, you could not specify SHA256 digest and it defaulted to SHA1.
 
 ## Server side encryption
 *As background knowledge*
@@ -17,7 +19,7 @@
 3. All file data is encrypted by the file key with AES 256/CBC. We use PBKDF2 algorithm (1000 iterations of SHA256) to derive key/iv pair from the file key. After encryption, the data is uploaded to the server.
 4. The flexibility to use password to encrypt real secret key rather than encrypt data is you can change password later. When you change password, decrypt secret key from the old password, then encrypt by the new password, magic token should be also calculated.
 
-*" encrypted file key" is also called "random key".*
+* Internally " encrypted file key" is also called "random key".*
 
 ## Client side decryption
 ### Verify password
@@ -99,4 +101,3 @@ File server URL: `http://server-address:8082/blks/<token>/<block_id>`
 Then assemble all ordered blocks into the file.
 
 Lastly, notify uploading progress and cache uploaded file.
-
