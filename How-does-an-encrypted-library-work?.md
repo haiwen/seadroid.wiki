@@ -28,18 +28,17 @@
 1. When you view an encrypted library, the client needs to verify your password. 
 2. The client use "magic token" to check whether your password is correct before you sync the library. 
 3. Client side uses the same algorithm to compute local magic token, then compare with the one within the repo. 
-4. If equals, client decrypt the "file key" from "random key" and derive "encKey" and "encIv" from the "file key". To avoid decrypt "random key" repeatedly, client should store the "encKey" and "encIv" for each repo for later use.
-5. Stores these params in a static hashmap.
+4. If equals, client decrypt the "file key" from "random key" and derive "encKey" and "encIv" from the "file key". To avoid decrypt "random key" repeatedly, client should persist the "encKey" and "encIv" for each repo for later use.
+5. Persist these "encKey"s and "encIv"s in local storage.
 
-## Data encryption
+## Data decryption
 *Client side decryption simply reverses the encryption procedure on server side*
 
-1. Get the encKey and encIv from the hashmap for current repo
-2. file data is encrypted/decrypted by the encKey with AES 256/CBC, with PKCS7Padding
-3.  decryption works the same with encryption
+1. Get the encKey and encIv from local storage, no expired time restriction.
+2. file data is encrypted/decrypted by the encKey and encIv with AES/CBC/PKCS7Padding
 
 # File upload
-Firstly, chunk file into 2M blocks. Blockid is sha1 of the block content. 
+Firstly, chunk file into 2M blocks. Blockid is sha1 of the block content. Internally file blocks (chunks) were managed by [FileBlocks](https://github.com/Logan676/seadroid/blob/e088c202c2b53ab2f0406835b75a3f6986a9808b/app/src/main/java/com/seafile/seadroid2/data/FileBlocks.java).
 
 Then get file server link from seahub
 
@@ -100,6 +99,10 @@ Parameters to generate token:
 
 File server URL: `http://server-address:8082/blks/<token>/<block_id>`
 
-Then assemble all ordered blocks into the file.
+Then assemble all blocks into the file in order.
 
-Lastly, notify uploading progress and cache uploaded file.
+## notify uploading progress
+exactly the same with file uploading
+
+## cache management
+related to file_id
