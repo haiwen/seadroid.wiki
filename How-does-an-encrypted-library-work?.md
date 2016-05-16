@@ -1,9 +1,11 @@
 # How does an encrypted library work?
 1. When you create an encrypted library, you'll provide a password for it. All the data in that library will be encrypted with the password before uploading to the server. 
 2. The file encryption/decryption is performed in the client-side.
-3. Pay very much attention to key encryption algorithm and data encryption algorithm, they are a lot different though they were discussed together. Key derivation algorithm is `PBKDF2` and data encryption algorithm is `AES`.
-4. Unfortunately, Android SDK supports neither PBKDF2WithHmacSHA256 nor AES 256/CBC. So we use a third party library [Bouncy Castle](http://www.bouncycastle.org/java.html). Bouncy Castle doesn't support PBKDF2WithHmacSHA256 by default, so use PKCS5S2ParametersGenerator with SHA256Digest instead.
-That depends on Bouncy Castle jars, which could be downloaded [here](http://rtyley.github.io/spongycastle/#downloads). But this patch uses gradle dependencies, as you can find it in the build.gradle. If you use version 1.47 or higher of SpongyCastle, you can invoke PBKDF2WithHmacSHA256 directly. In versions of BC < 1.47, you could not specify SHA256 digest and it defaulted to SHA1.
+3. Pay very much attention to key derivation algorithm and data encryption algorithm, they are a lot different though they were discussed together. Key derivation algorithm is `PBKDF2WithHmacSHA256` and data encryption algorithm is `AES 256/CBC` (PKCS7Padding).
+4. Unfortunately, Android SDK supports neither `PBKDF2` nor `AES 256/CBC`. So we use a third party library [Bouncy Castle](http://www.bouncycastle.org/java.html). 
+5. Bouncy Castle doesn't support PBKDF2WithHmacSHA256 by default, so use PKCS5S2ParametersGenerator with SHA256Digest instead. That depends on Bouncy Castle jars, which could be downloaded [here](http://rtyley.github.io/spongycastle/#downloads). 
+6. But this patch uses gradle dependencies, as you can find it in the build.gradle. 
+7. If you use version 1.47 or higher of SpongyCastle, you can invoke PBKDF2WithHmacSHA256 directly. In versions of BC < 1.47, you could not specify SHA256 digest and it defaulted to SHA1.
 
 ## Server side encryption
 *As background knowledge*
