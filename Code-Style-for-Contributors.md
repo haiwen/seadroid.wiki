@@ -1,1 +1,0 @@
-https://source.android.com/source/code-style.html#java-language-rules
