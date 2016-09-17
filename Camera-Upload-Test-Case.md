@@ -18,6 +18,7 @@ Advanced Feature
 * if `Allow 2G/3G/4G Connections` settings on, upload via data plan and wifi
 * upload under wifi only if off
 * auto update behaviors when configuration changed at runtime
+
 ##### Allow Videos Upload
 * if `Allow Videos Upload` settings on, upload both photos and videos
 * upload photos only if off
